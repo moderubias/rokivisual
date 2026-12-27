@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://crates.io/crates/rokivisual"><img alt="crates.io" src="https://img.shields.io/crates/v/rokivisual?color=087f76&amp;label=crates.io"></a>
+  <a href="https://crates.io/crates/rokivisual"><img alt="crates.io" src="https://img.shields.io/crates/v/rokivisual"></a>
   <a href="https://docs.rs/rokivisual"><img alt="API documentation" src="https://docs.rs/rokivisual/badge.svg"></a>
   <a href="https://github.com/moderubias/rokivisual/actions/workflows/ci.yml"><img alt="Rust CI" src="https://github.com/moderubias/rokivisual/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="https://github.com/moderubias/rokivisual/blob/main/Cargo.toml"><img alt="Rust edition 2024" src="https://img.shields.io/badge/Rust-2024-345269"></a>
