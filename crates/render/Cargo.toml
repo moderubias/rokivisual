@@ -1,0 +1,30 @@
+[package]
+name = "rokivisual-render"
+version.workspace = true
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+repository.workspace = true
+description = "SVG, standalone HTML, PNG and PDF rendering for Rokivisual"
+categories = ["visualization", "science"]
+
+[dependencies]
+tiff = { version = "0.11.3", default-features = false, features = ["deflate"], optional = true }
+image = { version = "0.25.10", default-features = false, features = ["bmp", "jpeg", "webp"], optional = true }
+base64 = { version = "0.22.1", optional = true }
+png-codec = { package="png", version = "0.17.16", optional = true }
+latex-rust = { version = "4.0.1", optional = true }
+roxmltree = {version = "0.20", optional = true}
+gif = {version = "0.14.2", optional = true}
+rokivisual-core.workspace = true
+resvg = { version = "0.45.1", default-features = false, features = ["text", "system-fonts"], optional = true }
+svg2pdf = { version = "0.13", default-features = false, features = ["text"], optional = true }
+
+[features]
+raster = ["png", "dep:image", "dep:tiff"]
+postscript = ["pdf"]
+video = ["png"]
+images = ["dep:base64", "dep:png-codec", "resvg?/raster-images", "svg2pdf?/image"]
+math = ["dep:latex-rust", "dep:roxmltree"]
+gif = ["dep:gif", "dep:resvg"]
+png = ["dep:resvg", "dep:png-codec"]
+pdf = ["dep:svg2pdf", "dep:resvg"]

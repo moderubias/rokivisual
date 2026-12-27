@@ -1,0 +1,17 @@
+[package]
+name = "rokivisual-core"
+version.workspace = true
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+repository.workspace = true
+description = "Typed drawing scenes, scales, styles and data adapters for Rokivisual"
+categories = ["visualization", "science"]
+
+[dependencies]
+kernix = { workspace = true, optional = true }
+nodix = { workspace = true, optional = true }
+jiff = { version = "1.1.0", default-features = false, features = ["std"] }
+
+[features]
+kernix = ["dep:kernix"]
+nodix = ["dep:nodix"]

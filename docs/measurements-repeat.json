@@ -1,0 +1,390 @@
+{
+  "versions": {
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  },
+  "rows": [
+    {
+      "library": "Rokivisual",
+      "mark": "line",
+      "n": 1000,
+      "fmt": "svg",
+      "simplify": true,
+      "bytes": 18565,
+      "median_ms": 0.351394,
+      "samples_ns": [
+        374375,
+        358400,
+        351394,
+        352223,
+        348261,
+        346027,
+        349938
+      ]
+    },
+    {
+      "library": "Matplotlib",
+      "mark": "line",
+      "n": 1000,
+      "fmt": "svg",
+      "simplify": true,
+      "bytes": 31408,
+      "median_ms": 23.546172,
+      "samples_ns": [
+        34573417,
+        21639252,
+        20318830,
+        23546172,
+        20101041,
+        25305494,
+        25425503
+      ]
+    },
+    {
+      "library": "Seaborn",
+      "mark": "line",
+      "n": 1000,
+      "fmt": "svg",
+      "simplify": true,
+      "bytes": 31408,
+      "median_ms": 29.445477,
+      "samples_ns": [
+        43738862,
+        29873102,
+        31041827,
+        25848585,
+        27402902,
+        24778162,
+        29445477
+      ]
+    },
+    {
+      "library": "Rokivisual",
+      "mark": "line",
+      "n": 100000,
+      "fmt": "svg",
+      "simplify": true,
+      "bytes": 44225,
+      "median_ms": 5.072346,
+      "samples_ns": [
+        5380715,
+        5137733,
+        4310187,
+        5072346,
+        6342555,
+        4002552,
+        3749154
+      ]
+    },
+    {
+      "library": "Matplotlib",
+      "mark": "line",
+      "n": 100000,
+      "fmt": "svg",
+      "simplify": true,
+      "bytes": 83031,
+      "median_ms": 27.823869,
+      "samples_ns": [
+        28262892,
+        29717846,
+        26804556,
+        25307147,
+        27823869,
+        36651125,
+        26200227
+      ]
+    },
+    {
+      "library": "Seaborn",
+      "mark": "line",
+      "n": 100000,
+      "fmt": "svg",
+      "simplify": true,
+      "bytes": 83031,
+      "median_ms": 62.875445,
+      "samples_ns": [
+        59412485,
+        63421056,
+        62875445,
+        72803429,
+        63612902,
+        60833333,
+        61980035
+      ]
+    },
+    {
+      "library": "Rokivisual",
+      "mark": "line",
+      "n": 100000,
+      "fmt": "svg",
+      "simplify": false,
+      "bytes": 1614280,
+      "median_ms": 25.121971,
+      "samples_ns": [
+        31404605,
+        25121971,
+        23134169,
+        31479736,
+        30948684,
+        23059044,
+        22726819
+      ]
+    },
+    {
+      "library": "Matplotlib",
+      "mark": "line",
+      "n": 100000,
+      "fmt": "svg",
+      "simplify": false,
+      "bytes": 2485200,
+      "median_ms": 48.071339,
+      "samples_ns": [
+        57998658,
+        47103422,
+        48071339,
+        51708111,
+        46574614,
+        51606980,
+        47309258
+      ]
+    },
+    {
+      "library": "Seaborn",
+      "mark": "line",
+      "n": 100000,
+      "fmt": "svg",
+      "simplify": false,
+      "bytes": 2485200,
+      "median_ms": 99.164287,
+      "samples_ns": [
+        103655502,
+        88025801,
+        91230258,
+        119489262,
+        99164287,
+        94534429,
+        100414858
+      ]
+    },
+    {
+      "library": "Rokivisual",
+      "mark": "scatter",
+      "n": 5000,
+      "fmt": "svg",
+      "simplify": true,
+      "bytes": 418170,
+      "median_ms": 3.576483,
+      "samples_ns": [
+        4513474,
+        3284068,
+        3258165,
+        3238832,
+        3929054,
+        3922002,
+        3576483
+      ]
+    },
+    {
+      "library": "Matplotlib",
+      "mark": "scatter",
+      "n": 5000,
+      "fmt": "svg",
+      "simplify": true,
+      "bytes": 456464,
+      "median_ms": 61.588246,
+      "samples_ns": [
+        57052215,
+        61588246,
+        61601282,
+        61270680,
+        60015911,
+        65871273,
+        63150208
+      ]
+    },
+    {
+      "library": "Seaborn",
+      "mark": "scatter",
+      "n": 5000,
+      "fmt": "svg",
+      "simplify": true,
+      "bytes": 456464,
+      "median_ms": 69.460907,
+      "samples_ns": [
+        76423141,
+        69460907,
+        59130505,
+        66071363,
+        69512659,
+        67118379,
+        74110143
+      ]
+    },
+    {
+      "library": "Rokivisual",
+      "mark": "line",
+      "n": 100000,
+      "fmt": "png",
+      "simplify": true,
+      "bytes": 29849,
+      "median_ms": 29.950174,
+      "samples_ns": [
+        29950174,
+        29146701,
+        30339689,
+        25484940,
+        32036466,
+        32478974,
+        26687980
+      ]
+    },
+    {
+      "library": "Matplotlib",
+      "mark": "line",
+      "n": 100000,
+      "fmt": "png",
+      "simplify": true,
+      "bytes": 47437,
+      "median_ms": 52.568099,
+      "samples_ns": [
+        49673789,
+        51662978,
+        52568099,
+        47627239,
+        58436691,
+        56473540,
+        52734434
+      ]
+    },
+    {
+      "library": "Seaborn",
+      "mark": "line",
+      "n": 100000,
+      "fmt": "png",
+      "simplify": true,
+      "bytes": 47437,
+      "median_ms": 106.155671,
+      "samples_ns": [
+        87418382,
+        106155671,
+        93739744,
+        141285955,
+        106827152,
+        150979194,
+        101835151
+      ]
+    },
+    {
+      "library": "Rokivisual",
+      "mark": "line",
+      "n": 100000,
+      "fmt": "png",
+      "simplify": false,
+      "bytes": 29404,
+      "median_ms": 65.190229,
+      "samples_ns": [
+        60300789,
+        77391915,
+        66728661,
+        61551943,
+        69797082,
+        58635904,
+        65190229
+      ]
+    },
+    {
+      "library": "Matplotlib",
+      "mark": "line",
+      "n": 100000,
+      "fmt": "png",
+      "simplify": false,
+      "bytes": 47193,
+      "median_ms": 67.242285,
+      "samples_ns": [
+        59555666,
+        83813721,
+        67242285,
+        58113006,
+        61517861,
+        73951708,
+        69329661
+      ]
+    },
+    {
+      "library": "Seaborn",
+      "mark": "line",
+      "n": 100000,
+      "fmt": "png",
+      "simplify": false,
+      "bytes": 47193,
+      "median_ms": 124.07539,
+      "samples_ns": [
+        102649538,
+        128916803,
+        124075390,
+        117878844,
+        134717092,
+        132744955,
+        117274761
+      ]
+    },
+    {
+      "library": "Rokivisual",
+      "mark": "scatter",
+      "n": 5000,
+      "fmt": "png",
+      "simplify": true,
+      "bytes": 100457,
+      "median_ms": 38.575093,
+      "samples_ns": [
+        37118662,
+        49410579,
+        38575093,
+        41565018,
+        40439996,
+        37467752,
+        37362793
+      ]
+    },
+    {
+      "library": "Matplotlib",
+      "mark": "scatter",
+      "n": 5000,
+      "fmt": "png",
+      "simplify": true,
+      "bytes": 85833,
+      "median_ms": 51.511729,
+      "samples_ns": [
+        81140387,
+        50959710,
+        50805725,
+        49966200,
+        51511729,
+        63627614,
+        54052139
+      ]
+    },
+    {
+      "library": "Seaborn",
+      "mark": "scatter",
+      "n": 5000,
+      "fmt": "png",
+      "simplify": true,
+      "bytes": 85833,
+      "median_ms": 65.170607,
+      "samples_ns": [
+        75231341,
+        65170607,
+        61732831,
+        68908253,
+        61334326,
+        71945617,
+        63807839
+      ]
+    }
+  ]
+}

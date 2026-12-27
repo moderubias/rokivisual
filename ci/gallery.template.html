@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Rokivisual · Галерея</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#162336;background:#f5f7fa;font:15px/1.5 system-ui,sans-serif}
+body{margin:0}
+main{width:min(1520px,100%);margin:auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:30px;padding:24px}
+aside{padding-top:2px}
+header{display:flex;align-items:center;font-size:23px;font-weight:720;letter-spacing:-.7px;gap:8px;margin-bottom:26px}
+header svg{width:36px;height:36px}
+nav{display:grid;gap:4px}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button{border:none;background:none;text-align:left;padding:10px 12px;border-radius:8px;color:#42526a;font-size:14px}
+button:hover{background:#e8edf4}
+button[aria-current=true]{background:#e0ebfc;font-weight:650;color:#104693}
+:focus-visible{outline:3px solid #2671cf;outline-offset:3px}
+h1{font-size:clamp(22px,2.4vw,32px);line-height:1.2;letter-spacing:-.6px;margin:2px 0 7px}
+p{margin:0 0 18px;color:#42526a}
+article{min-width:0}
+iframe{display:block;width:100%;border:1px solid #d5deea;background:white;border-radius:10px;color-scheme:light}
+details{margin-top:12px}
+summary{font-weight:600;cursor:pointer;padding:9px 0}
+pre{margin:6px 0;background:#112236;color:#e3edf8;padding:18px;border-radius:10px;overflow:auto;tab-size:4;font:13px/1.65 ui-monospace,monospace}
+.command{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+code{font:13px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+a{color:#104693;font-weight:550;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:850px){
+ main{display:block;padding:13px}
+ header{margin:2px 0 8px;font-size:21px}
+ nav{display:flex;overflow:auto;padding-bottom:8px;margin-bottom:14px}
+ nav button{white-space:nowrap;flex-shrink:0}
+ p{font-size:14px}
+}
+</style>
+</head>
+<body>
+<main><aside>
+<header><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#172f52"/><path d="M5 26 Q11 9 18 21 T34 11" fill="none" stroke="#76e7ce" stroke-width="3.2" stroke-linecap="round"/><circle cx="18" cy="21" r="3.5" fill="#fff"/></svg>Rokivisual</header>
+<nav aria-label="Примеры"></nav></aside>
+<article>
+<h1></h1><p></p>
+<iframe sandbox="allow-scripts allow-downloads" title="Пример"></iframe>
+<details><summary>Исходный код на Rust</summary>
+<div class="command"><code></code><a download>Скачать .rs</a></div>
+<pre tabindex="0"></pre></details>
+</article></main>
+<script>
+const figures=/*FIGURES*/;
+const nav=document.querySelector('nav');
+const preview=document.querySelector('iframe');
+const source=document.querySelector('a');
+let active;
+function resize(){
+    const w=preview.clientWidth;
+    const min=(active.name==='wave'?38:90);
+    preview.style.height=Math.ceil(Math.min(w-26,active.width)*active.height/active.width+min)+'px';
+}
+function display(){
+    active=figures.find(item=>item.name===location.hash.slice(1))||figures[0];
+    document.querySelector('h1').textContent=active.title;
+    document.querySelector('p').textContent=active.caption;
+    document.querySelector('pre').textContent=active.source;
+    document.querySelector('code').textContent='cargo run --all-features --example '+active.name;
+    document.querySelector('details').open=false;
+    source.download=active.name+'.rs';
+    source.href='data:text/plain;charset=utf-8,'+encodeURIComponent(active.source);
+    preview.title=active.title;
+    preview.srcdoc=active.doc;
+    resize();
+    for(const button of nav.children)button.setAttribute('aria-current',String(button.dataset.key===active.name));
+}
+for(const item of figures){
+    const button=document.createElement('button');
+    button.dataset.key=item.name;
+    button.textContent=item.title;
+    button.onclick=()=>{if(location.hash.slice(1)!==item.name)location.hash=item.name;};
+    nav.append(button);
+}
+window.addEventListener('hashchange',display);
+window.addEventListener('resize',resize);
+display();
+</script>
+</body></html>

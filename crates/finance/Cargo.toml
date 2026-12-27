@@ -1,0 +1,12 @@
+[package]
+name = "rokivisual-finance"
+version.workspace = true
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+repository.workspace = true
+description = "Financial indicators and OHLC chart layers for Rokivisual"
+categories = ["visualization", "science"]
+
+[dependencies]
+rokivisual-core.workspace = true
+rokivisual-plot.workspace = true

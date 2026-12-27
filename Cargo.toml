@@ -1,0 +1,99 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/moderubias/rokivisual"
+
+[workspace.dependencies]
+rokivisual-core = { version = "0.1.0", path = "crates/core" }
+rokivisual-plot = { version = "0.1.0", path = "crates/plot" }
+rokivisual-render = { version = "0.1.0", path = "crates/render" }
+rokivisual-stats = { version = "0.1.0", path = "crates/stats" }
+rokivisual-finance = { version = "0.1.0", path = "crates/finance" }
+rokivisual-science = { version = "0.1.0", path = "crates/science" }
+kernix = { version = "0.14.1", default-features = false, features = ["std"] }
+nodix = { version = "0.1.2", default-features = false, features = ["csr"] }
+
+[package]
+name = "rokivisual"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Composable scientific, statistical and financial charts in Rust"
+categories = ["visualization", "science", "graphics"]
+keywords = ["plot", "graph", "chart", "statistics", "visualization"]
+readme = "README.md"
+documentation = "https://docs.rs/rokivisual"
+include = [
+    "src/**", "README.md", "examples/**", "tests/**", "benches/**",
+    "LICENSE", "LICENSES/**", "KIYOSHIMA.json", "gallery.svg",
+    "docs/*.md", "docs/measurements*.json", "docs/assets/*",
+]
+
+[features]
+default = ["stats", "finance", "science", "png", "pdf", "images"]
+stats = ["dep:rokivisual-stats"]
+finance = ["dep:rokivisual-finance"]
+science = ["dep:rokivisual-science"]
+images = ["rokivisual-render/images"]
+raster = ["png", "rokivisual-render/raster"]
+postscript = ["pdf", "rokivisual-render/postscript"]
+video = ["rokivisual-render/video"]
+math = ["rokivisual-render/math"]
+gif = ["rokivisual-render/gif"]
+png = ["rokivisual-render/png"]
+pdf = ["rokivisual-render/pdf"]
+
+[dependencies]
+rokivisual-core = { workspace = true, features = ["kernix", "nodix"] }
+rokivisual-plot.workspace = true
+rokivisual-render.workspace = true
+rokivisual-stats = { workspace = true, optional = true }
+rokivisual-finance = { workspace = true, optional = true }
+rokivisual-science = { workspace = true, optional = true }
+kernix.workspace = true
+nodix.workspace = true
+
+[dev-dependencies]
+roxmltree = "0.20"
+
+[[example]]
+name = "market"
+required-features = ["finance"]
+
+[[example]]
+name = "statistics"
+required-features = ["stats"]
+
+[[example]]
+name = "fields"
+required-features = ["science"]
+
+[[example]]
+name = "matrices"
+required-features = ["images", "stats"]
+
+[[example]]
+name = "facets"
+required-features = ["stats"]
+
+[[example]]
+name = "relationships"
+required-features = ["stats", "science"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[[bench]]
+name = "compare"
+harness = false
+required-features = ["png"]
+
+[[example]]
+name = "export"
+required-features = ["raster", "postscript", "video"]

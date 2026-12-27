@@ -1,0 +1,14 @@
+[package]
+name = "rokivisual-science"
+version.workspace = true
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+repository.workspace = true
+description = "Scientific fields and spatial projections for Rokivisual"
+categories = ["visualization", "science"]
+
+[dependencies]
+rokivisual-core = { workspace = true, features = ["kernix"] }
+rokivisual-plot.workspace = true
+kernix.workspace = true
+delaunator = "1.1.0"

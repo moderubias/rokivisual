@@ -1,0 +1,13 @@
+[package]
+name = "rokivisual-stats"
+version.workspace = true
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+repository.workspace = true
+description = "Statistical estimators and distribution layers for Rokivisual"
+categories = ["visualization", "science"]
+
+[dependencies]
+rokivisual-core = { workspace = true, features = ["kernix"] }
+rokivisual-plot.workspace = true
+kernix.workspace = true
